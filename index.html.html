@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 Mundial 2026 — Pronósticos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f4f3ef;
+    --card: #ffffff;
+    --dark: #1a1a2e;
+    --accent: #c0392b;
+    --text: #1a1a2e;
+    --muted: #6b6b6b;
+    --border: rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 3rem; }
+  .hero { background: var(--dark); color: white; padding: 2rem 1.5rem 1.5rem; text-align: center; }
+  .hero .ball { font-size: 48px; display: block; margin-bottom: 0.5rem; }
+  .hero h1 { font-size: 22px; font-weight: 600; }
+  .hero p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .nickname-wrap { background: white; padding: 0.75rem 1rem; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .nickname-wrap label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .nickname-wrap input { flex: 1; border: 0.5px solid rgba(0,0,0,0.2); border-radius: 8px; padding: 6px 12px; font-size: 14px; outline: none; background: #f9f9f9; color: var(--text); }
+  .nickname-wrap input:focus { border-color: var(--dark); background: white; }
+  .container { max-width: 540px; margin: 0 auto; padding: 1rem; }
+  .tabs { display: flex; gap: 5px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn { padding: 6px 13px; border-radius: 20px; border: 1px solid var(--border); background: white; color: var(--muted); font-size: 12px; cursor: pointer; font-weight: 500; transition: all 0.15s; }
+  .tab-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+  .match-card { background: var(--card); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .match-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem; }
+  .teams-row { display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+  .team { font-size: 14px; font-weight: 500; flex: 1; line-height: 1.3; }
+  .team.right { text-align: right; }
+  .score-box { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .sbtn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: #f4f3ef; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); transition: background 0.1s; line-height: 1; }
+  .sbtn:hover { background: #e8e7e2; }
+  .snum { font-size: 20px; font-weight: 600; min-width: 26px; text-align: center; }
+  .sep { font-size: 16px; color: var(--muted); }
+  .vote-btn { width: 100%; padding: 9px; border-radius: 8px; border: 1.5px solid var(--dark); background: transparent; color: var(--dark); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .vote-btn:hover:not(:disabled) { background: var(--dark); color: white; }
+  .vote-btn:disabled { background: var(--dark); color: white; cursor: default; }
+  .results-section { margin-top: 0.75rem; }
+  .results-title { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .bar-label { min-width: 72px; font-size: 11px; color: var(--muted); }
+  .bar-track { flex: 1; height: 5px; background: #eeece6; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .bar-fill.home { background: var(--dark); }
+  .bar-fill.draw { background: #999; }
+  .bar-fill.away { background: var(--accent); }
+  .bar-pct { min-width: 28px; text-align: right; font-size: 11px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .chip { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: #f4f3ef; color: var(--muted); border: 0.5px solid var(--border); }
+  .share-card { background: var(--dark); color: white; border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem; text-align: center; }
+  .share-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .share-card p { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+  .wsp-btn { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: white; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: opacity 0.15s; }
+  .wsp-btn:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <span class="ball">⚽</span>
+  <h1>Mundial 2026 — Pronósticos</h1>
+  <p>Elegí el marcador y compará con tus amigos</p>
+</div>
+<div class="nickname-wrap">
+  <label for="nick">Tu nombre:</label>
+  <input type="text" id="nick" placeholder="Ej: Fabri" maxlength="20" />
+</div>
+<div class="container">
+  <div class="tabs" id="tabs"></div>
+  <div id="matches"></div>
+  <div class="share-card">
+    <h3>📲 Compartí con tus amigos</h3>
+    <p>Mandales el link para que voten sus pronósticos</p>
+    <a class="wsp-btn" id="wsp-link" href="#">
+      <i class="ti ti-brand-whatsapp" style="font-size:18px;"></i>
+      Compartir por WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+const GROUPS = {
+  "A": {
+    teams: ["🇲🇽 México","🇿🇦 Sudáfrica","🇰🇷 Corea del Sur","🇨🇿 Chequia"],
+    matches: [
+      { home: "🇲🇽 México", away: "🇿🇦 Sudáfrica", date: "11 Jun" },
+      { home: "🇰🇷 Corea del Sur", away: "🇨🇿 Chequia", date: "11 Jun" },
+      { home: "🇨🇿 Chequia", away: "🇿🇦 Sudáfrica", date: "18 Jun" },
+      { home: "🇲🇽 México", away: "🇰🇷 Corea del Sur", date: "18 Jun" },
+      { home: "🇨🇿 Chequia", away: "🇲🇽 México", date: "24 Jun" },
+      { home: "🇿🇦 Sudáfrica", away: "🇰🇷 Corea del Sur", date: "24 Jun" },
+    ]
+  },
+  "B": {
+    teams: ["🇨🇦 Canadá","🇨🇭 Suiza","🇶🇦 Qatar","🇧🇦 Bosnia"],
+    matches: [
+      { home: "🇨🇦 Canadá", away: "🇧🇦 Bosnia", date: "12 Jun" },
+      { home: "🇶🇦 Qatar", away: "🇨🇭 Suiza", date: "13 Jun" },
+      { home: "🇨🇭 Suiza", away: "🇧🇦 Bosnia", date: "18 Jun" },
+      { home: "🇨🇦 Canadá", away: "🇶🇦 Qatar", date: "18 Jun" },
+      { home: "🇨🇭 Suiza", away: "🇨🇦 Canadá", date: "24 Jun" },
+      { home: "🇧🇦 Bosnia", away: "🇶🇦 Qatar", date: "24 Jun" },
+    ]
+  },
+  "C": {
+    teams: ["🇧🇷 Brasil","🇲🇦 Marruecos","🇭🇹 Haití","🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia"],
+    matches: [
+      { home: "🇧🇷 Brasil", away: "🇲🇦 Marruecos", date: "13 Jun" },
+      { home: "🇭🇹 Haití", away: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia", date: "13 Jun" },
+      { home: "🇧🇷 Brasil", away: "🇭🇹 Haití", date: "19 Jun" },
+      { home: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia", away: "🇲🇦 Marruecos", date: "19 Jun" },
+      { home: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia", away: "🇧🇷 Brasil", date: "24 Jun" },
+      { home: "🇲🇦 Marruecos", away: "🇭🇹 Haití", date: "24 Jun" },
+    ]
+  },
+  "D": {
+    teams: ["🇺🇸 EE.UU.","🇵🇾 Paraguay","🇦🇺 Australia","🇹🇷 Turquía"],
+    matches: [
+      { home: "🇺🇸 EE.UU.", away: "🇵🇾 Paraguay", date: "12 Jun" },
+      { home: "🇦🇺 Australia", away: "🇹🇷 Turquía", date: "14 Jun" },
+      { home: "🇹🇷 Turquía", away: "🇵🇾 Paraguay", date: "19 Jun" },
+      { home: "🇺🇸 EE.UU.", away: "🇦🇺 Australia", date: "19 Jun" },
+      { home: "🇹🇷 Turquía", away: "🇺🇸 EE.UU.", date: "25 Jun" },
+      { home: "🇵🇾 Paraguay", away: "🇦🇺 Australia", date: "25 Jun" },
+    ]
+  },
+  "E": {
+    teams: ["🇩🇪 Alemania","🇨🇼 Curazao","🇨🇮 Costa de Marfil","🇪🇨 Ecuador"],
+    matches: [
+      { home: "🇩🇪 Alemania", away: "🇨🇼 Curazao", date: "14 Jun" },
+      { home: "🇨🇮 Costa de Marfil", away: "🇪🇨 Ecuador", date: "14 Jun" },
+      { home: "🇩🇪 Alemania", away: "🇨🇮 Costa de Marfil", date: "20 Jun" },
+      { home: "🇪🇨 Ecuador", away: "🇨🇼 Curazao", date: "20 Jun" },
+      { home: "🇪🇨 Ecuador", away: "🇩🇪 Alemania", date: "25 Jun" },
+      { home: "🇨🇼 Curazao", away: "🇨🇮 Costa de Marfil", date: "25 Jun" },
+    ]
+  },
+  "F": {
+    teams: ["🇳🇱 Países Bajos","🇯🇵 Japón","🇹🇳 Túnez","🇸🇪 Suecia"],
+    matches: [
+      { home: "🇳🇱 Países Bajos", away: "🇯🇵 Japón", date: "14 Jun" },
+      { home: "🇸🇪 Suecia", away: "🇹🇳 Túnez", date: "14 Jun" },
+      { home: "🇳🇱 Países Bajos", away: "🇸🇪 Suecia", date: "20 Jun" },
+      { home: "🇹🇳 Túnez", away: "🇯🇵 Japón", date: "21 Jun" },
+      { home: "🇯🇵 Japón", away: "🇸🇪 Suecia", date: "25 Jun" },
+      { home: "🇹🇳 Túnez", away: "🇳🇱 Países Bajos", date: "25 Jun" },
+    ]
+  },
+  "G": {
+    teams: ["🇧🇪 Bélgica","🇪🇬 Egipto","🇮🇷 Irán","🇳🇿 Nueva Zelanda"],
+    matches: [
+      { home: "🇧🇪 Bélgica", away: "🇪🇬 Egipto", date: "15 Jun" },
+      { home: "🇮🇷 Irán", away: "🇳🇿 Nueva Zelanda", date: "15 Jun" },
+      { home: "🇧🇪 Bélgica", away: "🇮🇷 Irán", date: "21 Jun" },
+      { home: "🇳🇿 Nueva Zelanda", away: "🇪🇬 Egipto", date: "21 Jun" },
+      { home: "🇳🇿 Nueva Zelanda", away: "🇧🇪 Bélgica", date: "26 Jun" },
+      { home: "🇪🇬 Egipto", away: "🇮🇷 Irán", date: "26 Jun" },
+    ]
+  },
+  "H": {
+    teams: ["🇪🇸 España","🇨🇻 Cabo Verde","🇸🇦 Arabia Saudita","🇺🇾 Uruguay"],
+    matches: [
+      { home: "🇪🇸 España", away: "🇨🇻 Cabo Verde", date: "15 Jun" },
+      { home: "🇸🇦 Arabia Saudita", away: "🇺🇾 Uruguay", date: "15 Jun" },
+      { home: "🇺🇾 Uruguay", away: "🇨🇻 Cabo Verde", date: "21 Jun" },
+      { home: "🇪🇸 España", away: "🇸🇦 Arabia Saudita", date: "21 Jun" },
+      { home: "🇺🇾 Uruguay", away: "🇪🇸 España", date: "26 Jun" },
+      { home: "🇨🇻 Cabo Verde", away: "🇸🇦 Arabia Saudita", date: "26 Jun" },
+    ]
+  },
+  "I": {
+    teams: ["🇫🇷 Francia","🇸🇳 Senegal","🇳🇴 Noruega","🇮🇶 Iraq"],
+    matches: [
+      { home: "🇫🇷 Francia", away: "🇸🇳 Senegal", date: "16 Jun" },
+      { home: "🇮🇶 Iraq", away: "🇳🇴 Noruega", date: "16 Jun" },
+      { home: "🇫🇷 Francia", away: "🇮🇶 Iraq", date: "22 Jun" },
+      { home: "🇳🇴 Noruega", away: "🇸🇳 Senegal", date: "22 Jun" },
+      { home: "🇳🇴 Noruega", away: "🇫🇷 Francia", date: "26 Jun" },
+      { home: "🇸🇳 Senegal", away: "🇮🇶 Iraq", date: "26 Jun" },
+    ]
+  },
+  "J": {
+    teams: ["🇦🇷 Argentina","🇩🇿 Argelia","🇦🇹 Austria","🇯🇴 Jordania"],
+    matches: [
+      { home: "🇦🇷 Argentina", away: "🇩🇿 Argelia", date: "16 Jun" },
+      { home: "🇦🇹 Austria", away: "🇯🇴 Jordania", date: "17 Jun" },
+      { home: "🇦🇷 Argentina", away: "🇦🇹 Austria", date: "22 Jun" },
+      { home: "🇯🇴 Jordania", away: "🇩🇿 Argelia", date: "22 Jun" },
+      { home: "🇩🇿 Argelia", away: "🇦🇹 Austria", date: "27 Jun" },
+      { home: "🇯🇴 Jordania", away: "🇦🇷 Argentina", date: "27 Jun" },
+    ]
+  },
+  "K": {
+    teams: ["🇵🇹 Portugal","🇨🇴 Colombia","🇺🇿 Uzbekistán","🇨🇩 DR Congo"],
+    matches: [
+      { home: "🇵🇹 Portugal", away: "🇨🇩 DR Congo", date: "17 Jun" },
+      { home: "🇺🇿 Uzbekistán", away: "🇨🇴 Colombia", date: "17 Jun" },
+      { home: "🇵🇹 Portugal", away: "🇺🇿 Uzbekistán", date: "23 Jun" },
+      { home: "🇨🇴 Colombia", away: "🇨🇩 DR Congo", date: "23 Jun" },
+      { home: "🇨🇴 Colombia", away: "🇵🇹 Portugal", date: "27 Jun" },
+      { home: "🇨🇩 DR Congo", away: "🇺🇿 Uzbekistán", date: "27 Jun" },
+    ]
+  },
+  "L": {
+    teams: ["🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra","🇭🇷 Croacia","🇬🇭 Ghana","🇵🇦 Panamá"],
+    matches: [
+      { home: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra", away: "🇭🇷 Croacia", date: "17 Jun" },
+      { home: "🇬🇭 Ghana", away: "🇵🇦 Panamá", date: "17 Jun" },
+      { home: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra", away: "🇬🇭 Ghana", date: "23 Jun" },
+      { home: "🇵🇦 Panamá", away: "🇭🇷 Croacia", date: "23 Jun" },
+      { home: "🇵🇦 Panamá", away: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra", date: "27 Jun" },
+      { home: "🇭🇷 Croacia", away: "🇬🇭 Ghana", date: "27 Jun" },
+    ]
+  }
+};
+
+let activeGroup = "J";
+let scores = {};
+let votes = {};
+
+function key(g,i){ return g+"_"+i; }
+
+function init(){
+  Object.keys(GROUPS).forEach(g=>{
+    GROUPS[g].matches.forEach((_,i)=>{
+      const k=key(g,i);
+      scores[k]={h:1,a:1};
+      votes[k]=[];
+    });
+  });
+  try{ const s=localStorage.getItem('m26v'); if(s) votes=JSON.parse(s); }catch(e){}
+  try{ const s=localStorage.getItem('m26s'); if(s) scores=JSON.parse(s); }catch(e){}
+}
+
+function save(){
+  try{ localStorage.setItem('m26v',JSON.stringify(votes)); localStorage.setItem('m26s',JSON.stringify(scores)); }catch(e){}
+}
+
+function changeScore(k,side,delta){
+  scores[k][side]=Math.max(0,scores[k][side]+delta);
+  save(); renderMatches();
+}
+
+function castVote(k,h,a){
+  const nick=document.getElementById('nick').value.trim()||'Anónimo';
+  if(!votes[k]) votes[k]=[];
+  const idx=votes[k].findIndex(v=>v.nick===nick);
+  const entry={nick,h,a};
+  if(idx>=0) votes[k][idx]=entry; else votes[k].push(entry);
+  save(); renderMatches();
+}
+
+function renderTabs(){
+  const el=document.getElementById('tabs');
+  el.innerHTML='';
+  Object.keys(GROUPS).forEach(g=>{
+    const btn=document.createElement('button');
+    btn.className='tab-btn'+(g===activeGroup?' active':'');
+    btn.textContent='Grupo '+g;
+    btn.onclick=()=>{ activeGroup=g; renderTabs(); renderMatches(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderMatches(){
+  const el=document.getElementById('matches');
+  const nick=document.getElementById('nick').value.trim()||'Anónimo';
+  el.innerHTML='';
+  GROUPS[activeGroup].matches.forEach((m,i)=>{
+    const k=key(activeGroup,i);
+    const sc=scores[k]||{h:1,a:1};
+    const myVote=(votes[k]||[]).find(v=>v.nick===nick);
+    const vlist=votes[k]||[];
+    let home=0,draw=0,away=0;
+    vlist.forEach(v=>{ if(v.h>v.a) home++; else if(v.h===v.a) draw++; else away++; });
+    const total=vlist.length;
+    const pH=total?Math.round(home/total*100):0;
+    const pD=total?Math.round(draw/total*100):0;
+    const pA=total?Math.round(away/total*100):0;
+    const card=document.createElement('div');
+    card.className='match-card';
+    card.innerHTML=`
+      <div class="match-meta">Grupo ${activeGroup} · ${m.date}</div>
+      <div class="teams-row">
+        <span class="team">${m.home}</span>
+        <div class="score-box">
+          <button class="sbtn" onclick="changeScore('${k}','h',-1)">−</button>
+          <span class="snum">${sc.h}</span>
+          <button class="sbtn" onclick="changeScore('${k}','h',1)">+</button>
+          <span class="sep">:</span>
+          <button class="sbtn" onclick="changeScore('${k}','a',-1)">−</button>
+          <span class="snum">${sc.a}</span>
+          <button class="sbtn" onclick="changeScore('${k}','a',1)">+</button>
+        </div>
+        <span class="team right">${m.away}</span>
+      </div>
+      <button class="vote-btn" ${myVote?'disabled':''} onclick="castVote('${k}',${sc.h},${sc.a})">
+        ${myVote?`✓ Tu pronóstico: ${myVote.h}–${myVote.a}`:'⚽ Votar este resultado'}
+      </button>
+      ${total>0?`
+      <div class="results-section">
+        <div class="results-title"><i class="ti ti-users" style="font-size:12px;"></i> ${total} voto${total!==1?'s':''}</div>
+        <div class="bar-row"><span class="bar-label">Local gana</span><div class="bar-track"><div class="bar-fill home" style="width:${pH}%"></div></div><span class="bar-pct">${pH}%</span></div>
+        <div class="bar-row"><span class="bar-label">Empate</span><div class="bar-track"><div class="bar-fill draw" style="width:${pD}%"></div></div><span class="bar-pct">${pD}%</span></div>
+        <div class="bar-row"><span class="bar-label">Visita gana</span><div class="bar-track"><div class="bar-fill away" style="width:${pA}%"></div></div><span class="bar-pct">${pA}%</span></div>
+        <div class="chips">${vlist.map(v=>`<span class="chip">${v.nick}: ${v.h}–${v.a}</span>`).join('')}</div>
+      </div>`:''}
+    `;
+    el.appendChild(card);
+  });
+}
+
+function updateWsp(){
+  const msg=encodeURIComponent('⚽ Votá tus pronósticos para el Mundial 2026! Entrá acá: '+window.location.href);
+  document.getElementById('wsp-link').href='https://wa.me/?text='+msg;
+}
+
+document.getElementById('nick').addEventListener('input',renderMatches);
+init(); renderTabs(); renderMatches(); updateWsp();
+</script>
+</body>
+</html>
